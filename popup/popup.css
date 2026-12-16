@@ -1,0 +1,222 @@
+:root {
+  --navy: #1b1f2a;
+  --navy-light: #262b3a;
+  --gold: #e8a33d;
+  --teal: #4fa9a0;
+  --cream: #f2efe9;
+  --cream-dim: rgba(242, 239, 233, 0.62);
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 320px;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-body);
+}
+
+.weave-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 14px;
+}
+
+.weave-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background:
+    linear-gradient(135deg, transparent 42%, var(--gold) 42%, var(--gold) 58%, transparent 58%),
+    linear-gradient(45deg, transparent 42%, var(--teal) 42%, var(--teal) 58%, transparent 58%),
+    var(--navy-light);
+}
+
+.weave-header h1 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.weave-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--teal);
+}
+
+.weave-hero {
+  margin: 0 18px 16px;
+  padding: 16px;
+  background: var(--navy-light);
+  border-radius: 12px;
+}
+
+.weave-hero-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.weave-hero-number {
+  font-family: var(--font-display);
+  font-size: 38px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.weave-hero-label {
+  font-size: 12px;
+  color: var(--cream-dim);
+  max-width: 130px;
+}
+
+/* The signature element: a "stitched" progress track instead of a plain bar */
+.weave-stitch-track {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(242, 239, 233, 0.18) 0,
+    rgba(242, 239, 233, 0.18) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.weave-stitch-fill {
+  position: absolute;
+  inset: 0;
+  width: 6%;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0,
+    var(--gold) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  transition: width 0.4s ease;
+}
+
+.weave-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 0 18px 16px;
+  border-top: 1px solid rgba(242, 239, 233, 0.12);
+  border-bottom: 1px solid rgba(242, 239, 233, 0.12);
+  padding: 12px 0;
+}
+
+.weave-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  border-left: 1px solid rgba(242, 239, 233, 0.12);
+}
+
+.weave-stat:first-child { border-left: none; }
+
+.weave-stat-number {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--cream);
+}
+
+.weave-stat-label {
+  font-size: 10.5px;
+  color: var(--cream-dim);
+  line-height: 1.3;
+}
+
+.weave-toggle-row {
+  margin: 0 18px 16px;
+}
+
+.weave-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.weave-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.weave-toggle-track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(242, 239, 233, 0.18);
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.weave-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cream);
+  transition: transform 0.2s ease;
+}
+
+.weave-toggle input:checked + .weave-toggle-track {
+  background: var(--teal);
+}
+
+.weave-toggle input:checked + .weave-toggle-track .weave-toggle-thumb {
+  transform: translateX(16px);
+  background: var(--navy);
+}
+
+.weave-toggle input:focus-visible + .weave-toggle-track {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.weave-hint {
+  margin: 6px 0 0 44px;
+  font-size: 11px;
+  color: var(--cream-dim);
+}
+
+.weave-footer {
+  padding: 0 18px 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.weave-link-btn {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  background: none;
+  border: none;
+  color: var(--teal);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(79, 169, 160, 0.4);
+}
+
+.weave-link-btn:hover {
+  text-decoration-color: var(--teal);
+}

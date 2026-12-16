@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Weave</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="weave-header">
+    <div class="weave-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Weave</h1>
+      <p class="weave-sub">Learning <span id="targetLangLabel">Spanish</span></p>
+    </div>
+  </header>
+
+  <section class="weave-hero">
+    <div class="weave-hero-stat">
+      <span id="weaveRateValue" class="weave-hero-number">2%</span>
+      <span class="weave-hero-label">of eligible words woven in</span>
+    </div>
+    <div class="weave-stitch-track" aria-hidden="true">
+      <div id="stitchFill" class="weave-stitch-fill"></div>
+    </div>
+  </section>
+
+  <section class="weave-stats">
+    <div class="weave-stat">
+      <span id="tierValue" class="weave-stat-number">1</span>
+      <span class="weave-stat-label">vocabulary tier</span>
+    </div>
+    <div class="weave-stat">
+      <span id="activeTimeValue" class="weave-stat-number">0m</span>
+      <span class="weave-stat-label">active browsing</span>
+    </div>
+    <div class="weave-stat">
+      <span id="graduatedValue" class="weave-stat-number">0</span>
+      <span class="weave-stat-label">words learned</span>
+    </div>
+  </section>
+
+  <section class="weave-toggle-row">
+    <label class="weave-toggle">
+      <input type="checkbox" id="pauseToggle" />
+      <span class="weave-toggle-track"><span class="weave-toggle-thumb"></span></span>
+      <span class="weave-toggle-text">Weaving on this browser</span>
+    </label>
+    <p class="weave-hint">Changes apply on your next page load.</p>
+  </section>
+
+  <footer class="weave-footer">
+    <button id="openOptions" type="button" class="weave-link-btn">Settings</button>
+  </footer>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

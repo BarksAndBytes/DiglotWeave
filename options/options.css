@@ -1,0 +1,181 @@
+:root {
+  --navy: #1b1f2a;
+  --navy-light: #262b3a;
+  --gold: #e8a33d;
+  --teal: #4fa9a0;
+  --cream: #f2efe9;
+  --cream-dim: rgba(242, 239, 233, 0.62);
+  --danger: #d4715a;
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-body);
+}
+
+.weave-options {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.weave-options-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.weave-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background:
+    linear-gradient(135deg, transparent 42%, var(--gold) 42%, var(--gold) 58%, transparent 58%),
+    linear-gradient(45deg, transparent 42%, var(--teal) 42%, var(--teal) 58%, transparent 58%),
+    var(--navy-light);
+}
+
+.weave-options-header h1 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 0;
+}
+
+.weave-card {
+  background: var(--navy-light);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+.weave-card h2 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  margin: 0 0 4px;
+  color: var(--gold);
+}
+
+.weave-card-desc {
+  font-size: 13px;
+  color: var(--cream-dim);
+  margin: 0 0 14px;
+  max-width: 460px;
+  line-height: 1.5;
+}
+
+.weave-card code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: rgba(242, 239, 233, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+select,
+textarea {
+  width: 100%;
+  background: var(--navy);
+  color: var(--cream);
+  border: 1px solid rgba(242, 239, 233, 0.18);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+textarea {
+  resize: vertical;
+  font-family: var(--font-mono);
+  margin-bottom: 10px;
+}
+
+.weave-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.weave-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.weave-inline-label {
+  font-size: 12.5px;
+  color: var(--cream-dim);
+  min-width: 120px;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--gold);
+}
+
+.weave-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  min-width: 36px;
+  text-align: right;
+}
+
+.weave-btn-primary,
+.weave-btn-secondary,
+.weave-btn-danger {
+  font-family: var(--font-body);
+  font-size: 13px;
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.weave-btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.weave-btn-secondary {
+  background: transparent;
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.weave-btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.weave-data-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.weave-status {
+  font-size: 12px;
+  color: var(--teal);
+  min-height: 16px;
+  margin: 10px 0 0;
+}
+
+.weave-options-footer {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--cream-dim);
+  margin-top: 24px;
+}

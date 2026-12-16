@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Weave — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="weave-options">
+    <header class="weave-options-header">
+      <div class="weave-mark" aria-hidden="true"></div>
+      <h1>Weave settings</h1>
+    </header>
+
+    <section class="weave-card">
+      <h2>Language</h2>
+      <p class="weave-card-desc">Which language gets woven into the pages you browse.</p>
+      <select id="targetLang">
+        <option value="es">Spanish</option>
+        <option value="fr" disabled>French — coming soon</option>
+        <option value="de" disabled>German — coming soon</option>
+        <option value="ja" disabled>Japanese — coming soon</option>
+      </select>
+    </section>
+
+    <section class="weave-card">
+      <h2>Pace</h2>
+      <p class="weave-card-desc">By default the share of woven words grows on its own as you accumulate browsing time. Override it here if you'd rather control it directly.</p>
+
+      <label class="weave-radio">
+        <input type="radio" name="paceMode" value="auto" id="paceAuto" />
+        Automatic — grow with my browsing time
+      </label>
+      <label class="weave-radio">
+        <input type="radio" name="paceMode" value="manual" id="paceManual" />
+        Manual — fix it at a percentage I choose
+      </label>
+
+      <div id="manualRow" class="weave-slider-row">
+        <input type="range" id="manualSlider" min="0" max="80" value="10" />
+        <span id="manualValue" class="weave-mono">10%</span>
+      </div>
+
+      <div class="weave-slider-row">
+        <label for="ceilingSlider" class="weave-inline-label">Automatic ceiling</label>
+        <input type="range" id="ceilingSlider" min="5" max="80" value="35" />
+        <span id="ceilingValue" class="weave-mono">35%</span>
+      </div>
+    </section>
+
+    <section class="weave-card">
+      <h2>Sites to leave alone</h2>
+      <p class="weave-card-desc">One hostname per line (e.g. <code>mail.google.com</code>). Weave will never touch these pages.</p>
+      <textarea id="blocklist" rows="4" placeholder="mail.google.com&#10;banking.example.com"></textarea>
+      <button id="saveBlocklist" type="button" class="weave-btn-primary">Save list</button>
+    </section>
+
+    <section class="weave-card">
+      <h2>Your data</h2>
+      <p class="weave-card-desc">Everything Weave knows lives only in this browser. Nothing is sent anywhere.</p>
+      <div class="weave-data-actions">
+        <button id="exportWords" type="button" class="weave-btn-secondary">Export word list</button>
+        <button id="resetProgress" type="button" class="weave-btn-danger">Reset progress</button>
+      </div>
+      <p id="dataStatus" class="weave-status" role="status"></p>
+    </section>
+
+    <footer class="weave-options-footer">Weave v0.1.0 — MVP</footer>
+  </main>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

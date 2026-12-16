@@ -1,0 +1,75 @@
+.weave-word {
+  text-decoration: underline dotted;
+  text-decoration-color: #e8a33d;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: help;
+  border-radius: 2px;
+}
+
+.weave-word:hover,
+.weave-word:focus-visible {
+  background: rgba(232, 163, 61, 0.16);
+  outline: none;
+}
+
+.weave-word.weave-graduated {
+  text-decoration: none;
+  cursor: default;
+}
+
+.weave-tooltip {
+  position: absolute;
+  z-index: 2147483647;
+  background: #1b1f2a;
+  color: #f2efe9;
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 240px;
+}
+
+.weave-tooltip-original {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.weave-tooltip-original::before {
+  content: "EN  ";
+  color: #4fa9a0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.weave-tooltip-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.weave-btn {
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid rgba(242, 239, 233, 0.25);
+  background: transparent;
+  color: #f2efe9;
+  border-radius: 999px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+
+.weave-btn:hover {
+  background: rgba(242, 239, 233, 0.12);
+}
+
+.weave-btn-know {
+  border-color: #4fa9a0;
+  color: #4fa9a0;
+}
+
+.weave-btn-learning {
+  border-color: rgba(242, 239, 233, 0.3);
+}
